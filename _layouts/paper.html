@@ -44,12 +44,27 @@ layout: "wrapper"
     <div class="paper-columns">
       {% if page.image_url %}
       <aside class="paper-figure-col">
+        {% if page.video_url %}
+        <div class="paper-figure paper-figure--video">
+        <button class="news-video-frame" type="button"
+          data-video="{{ site.baseurl }}{{ page.video_url }}"
+          data-title="{{ page.video_title | default: page.paper_title | escape }}"
+          {% if page.video_portrait %}data-portrait="true"{% endif %}
+          aria-label="Play the video for {{ page.paper_title | escape }}">
+    <img src="{{ page.image_url }}" alt="{{ page.paper_alt | default: page.paper_title }}" loading="lazy" />
+    <span class="news-video-play-icon"><i class="fas fa-play"></i></span>
+    {% if page.video_length %}<span class="news-video-length">{{ page.video_length }}</span>{% endif %}
+  </button>
+        </div>
+        <p class="paper-figure-cap"><i class="fas fa-film"></i> Watch the video</p>
+        {% else %}
         <a class="paper-figure" href="{% if page.pdf_url %}{{ site.baseurl }}{{ page.pdf_url }}{% else %}{{ page.image_url }}{% endif %}">
           <img src="{{ page.image_url }}" alt="{{ page.paper_alt | default: page.paper_title }}" />
         </a>
         <p class="paper-figure-cap">
           {% if page.pdf_url %}Open the full paper{% else %}Figure from the paper{% endif %}
         </p>
+        {% endif %}
       </aside>
       {% endif %}
 
@@ -63,3 +78,5 @@ layout: "wrapper"
 
   </div>
 </div>
+
+{% if page.video_url %}{% include video-lightbox.html %}{% endif %}

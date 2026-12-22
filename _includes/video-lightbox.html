@@ -1,0 +1,57 @@
+{% comment %}
+  Video theatre: any .news-video-frame button on the page (news items, paper
+  cards, paper pages) opens its data-video large; the file only downloads once
+  someone presses play.
+{% endcomment %}
+<div class="news-lightbox" id="news-lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="news-lightbox-inner">
+    <div class="news-lightbox-bar">
+      <span class="news-lightbox-title"></span>
+      <button class="news-lightbox-close" type="button" aria-label="Close video">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <video controls playsinline></video>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('news-lightbox');
+    if (!box) { return; }
+    var video = box.querySelector('video');
+    var title = box.querySelector('.news-lightbox-title');
+    var closeButton = box.querySelector('.news-lightbox-close');
+    var opener = null;
+
+    function open(button) {
+      opener = button;
+      title.textContent = button.dataset.title || '';
+      box.classList.toggle('news-lightbox--portrait', button.dataset.portrait === 'true');
+      video.src = button.dataset.video;
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+      var started = video.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    }
+
+    function close() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      box.hidden = true;
+      document.body.style.overflow = '';
+      if (opener) { opener.focus(); }
+    }
+
+    document.querySelectorAll('.news-video-frame').forEach(function (button) {
+      button.addEventListener('click', function () { open(button); });
+    });
+    closeButton.addEventListener('click', close);
+    box.addEventListener('click', function (event) { if (event.target === box) { close(); } });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !box.hidden) { close(); }
+    });
+  })();
+</script>

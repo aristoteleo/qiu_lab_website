@@ -5,7 +5,20 @@
 {% endcomment %}
 {% assign link = paper.paper_url | default: paper.url %}
 <article class="paper-card">
-  {% if paper.image_url %}
+  {% if paper.image_url and paper.video_url %}
+  {% comment %}Papers with a video: the thumbnail plays it in the theatre.{% endcomment %}
+  <div class="paper-thumb paper-thumb--video">
+  <button class="news-video-frame" type="button"
+          data-video="{{ site.baseurl }}{{ paper.video_url }}"
+          data-title="{{ paper.video_title | default: paper.paper_title | escape }}"
+          {% if paper.video_portrait %}data-portrait="true"{% endif %}
+          aria-label="Play the video for {{ paper.paper_title | escape }}">
+    <img src="{{ paper.image_url }}" alt="{{ paper.paper_alt | default: paper.paper_title }}" loading="lazy" />
+    <span class="news-video-play-icon"><i class="fas fa-play"></i></span>
+    {% if paper.video_length %}<span class="news-video-length">{{ paper.video_length }}</span>{% endif %}
+  </button>
+  </div>
+  {% elsif paper.image_url %}
   <a class="paper-thumb" href="{{ link }}">
     <img src="{{ paper.image_url }}" alt="{{ paper.paper_alt | default: paper.paper_title }}" loading="lazy" />
   </a>

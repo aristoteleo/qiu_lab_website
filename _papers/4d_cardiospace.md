@@ -3,7 +3,7 @@ layout: paper
 title: "Read our work"
 type: preprints
 paper_title: "4D Spatiotemporal Multiomic Analyses Reveal Morphogenetic Mechanisms Forming the Early Mammalian Heart"
-author_list: "Qingquan Zhang*+, Yifan Lu*, H. Zhou, D. Yi, Elie N Farah, Fugui Zhu, S. Tran, Qixuan Ma, Mengchen Wang, J. Xiong, C. Y. Li, David Ellison, S. Evans, Xiaojie Qiu+, Neil C Chi+."
+author_list: "Qingquan Zhang*+, Yifan Lu*, Haowen Zhou, Dingcheng Yi, Elie N Farah, Mengchen Wang, Fugui Zhu, Shaina Tran, Qixuan Ma, Junfei Xiong, Chen Yu Li, David Ellison, Sylvia Evans, Xiaojie Qiu+, Neil C Chi+."
 journal: "bioRxiv"
 doi: 10.64898/2026.12.10.773117
 paper_url: https://www.biorxiv.org/content/10.64898/2026.12.10.773117v1
@@ -11,6 +11,11 @@ year: 2026
 pub_date: "2026-12-14"
 rank: 0.5
 image_url: /assets/images/papers/4d_cardiospace.png
+pdf_url: /assets/PDFs/4d_cardiospace.pdf
+video_url: /assets/videos/4d_cardiospace.mp4
+video_title: "4D-CARDIOSPACE in one minute"
+video_length: "0:55"
+video_portrait: true
 paper_alt: 4D-CARDIOSPACE Paper Image
 ---
 

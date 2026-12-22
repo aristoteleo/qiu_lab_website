@@ -3,6 +3,9 @@
   background: linear-gradient(180deg, $off-white 0%, #ffffff 40%, $off-white 100%)
   position: relative
   overflow: hidden
+  // clip (not hidden) so the page is not a scroll container: with hidden, the
+  // year jump links scrolled this box internally and pushed its top out of view.
+  overflow: clip
 
   // soft accent glows, kept faint so text stays legible
   &::before
@@ -35,7 +38,7 @@
   // the year blocks here should not inherit that.
   .news-year
     background-color: transparent
-    scroll-margin-top: 1.5rem
+    scroll-margin-top: 4.5rem
     margin-bottom: 3rem
 
   .news-year-title
@@ -54,10 +57,22 @@
     flex-wrap: wrap
     align-items: center
     gap: 0.5rem
-    margin-bottom: 2rem
+    // stays in reach while reading down the archive
+    position: sticky
+    top: 0
+    z-index: 5
+    margin: 0 -0.75rem 1.5rem
+    padding: 0.6rem 0.75rem
+    border-radius: 0 0 14px 14px
+    background-color: rgba(250, 247, 244, 0.9)
+    backdrop-filter: blur(8px)
 
     .news-years-label
       margin-right: 0.25rem
+
+      // keep the pinned bar to a single row on phones
+      @media (max-width: 575.98px)
+        display: none
       font-family: 'Josefin Sans', sans-serif
       font-size: 0.8rem
       letter-spacing: 0.1em
@@ -267,81 +282,82 @@
       color: $brown
       line-height: 1.45
 
-  // The whole thumbnail is the play button.
-  .news-video-frame
-    position: relative
+// ---- Video thumbnail button (shared by news items, paper cards and paper pages) ----
+// The whole thumbnail is the play button.
+.news-video-frame
+  position: relative
+  display: block
+  width: 100%
+  padding: 0
+  overflow: hidden
+  cursor: pointer
+  border-radius: 14px
+  background-color: #f4f1ee
+  border: 1px solid rgba(142, 123, 107, 0.28)
+  box-shadow: 0 10px 26px rgba(43, 43, 43, 0.13)
+  transition: all 0.3s ease-in-out
+
+  img
     display: block
     width: 100%
-    padding: 0
-    overflow: hidden
-    cursor: pointer
-    border-radius: 14px
-    background-color: #f4f1ee
-    border: 1px solid rgba(142, 123, 107, 0.28)
-    box-shadow: 0 10px 26px rgba(43, 43, 43, 0.13)
-    transition: all 0.3s ease-in-out
+    height: 100%
+    object-fit: cover
+    transition: transform 0.5s ease-in-out
+
+  // soft shade so the badge and duration read on a pale poster
+  &::after
+    content: ''
+    position: absolute
+    inset: 0
+    background: linear-gradient(180deg, rgba(43, 43, 43, 0) 55%, rgba(43, 43, 43, 0.3) 100%)
+    pointer-events: none
+
+  &:hover, &:focus-visible
+    border-color: rgba(172, 62, 59, 0.55)
+    box-shadow: 0 16px 34px rgba(43, 43, 43, 0.2)
 
     img
-      display: block
-      width: 100%
-      height: 100%
-      object-fit: cover
-      transition: transform 0.5s ease-in-out
+      transform: scale(1.04)
 
-    // soft shade so the badge and duration read on a pale poster
-    &::after
-      content: ''
-      position: absolute
-      inset: 0
-      background: linear-gradient(180deg, rgba(43, 43, 43, 0) 55%, rgba(43, 43, 43, 0.3) 100%)
-      pointer-events: none
+    .news-video-play-icon
+      transform: translate(-50%, -50%) scale(1.1)
+      background-color: $red
+      color: #ffffff
 
-    &:hover, &:focus-visible
-      border-color: rgba(172, 62, 59, 0.55)
-      box-shadow: 0 16px 34px rgba(43, 43, 43, 0.2)
+  &:focus-visible
+    outline: 3px solid $red
+    outline-offset: 3px
 
-      img
-        transform: scale(1.04)
+.news-video-play-icon
+  position: absolute
+  z-index: 1
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 4rem
+  height: 4rem
+  border-radius: 50%
+  background-color: rgba(255, 255, 255, 0.95)
+  color: $red
+  font-size: 1.25rem
+  padding-left: 0.2rem
+  box-shadow: 0 8px 22px rgba(43, 43, 43, 0.3)
+  transition: all 0.25s ease-in-out
 
-      .news-video-play-icon
-        transform: translate(-50%, -50%) scale(1.1)
-        background-color: $red
-        color: #ffffff
-
-    &:focus-visible
-      outline: 3px solid $red
-      outline-offset: 3px
-
-  .news-video-play-icon
-    position: absolute
-    z-index: 1
-    top: 50%
-    left: 50%
-    transform: translate(-50%, -50%)
-    display: flex
-    align-items: center
-    justify-content: center
-    width: 4rem
-    height: 4rem
-    border-radius: 50%
-    background-color: rgba(255, 255, 255, 0.95)
-    color: $red
-    font-size: 1.25rem
-    padding-left: 0.2rem
-    box-shadow: 0 8px 22px rgba(43, 43, 43, 0.3)
-    transition: all 0.25s ease-in-out
-
-  .news-video-length
-    position: absolute
-    z-index: 1
-    right: 0.7rem
-    bottom: 0.7rem
-    padding: 0.15rem 0.55rem
-    border-radius: 999px
-    font-size: 0.78rem
-    letter-spacing: 0.04em
-    color: #ffffff
-    background-color: rgba(43, 43, 43, 0.75)
+.news-video-length
+  position: absolute
+  z-index: 1
+  right: 0.7rem
+  bottom: 0.7rem
+  padding: 0.15rem 0.55rem
+  border-radius: 999px
+  font-size: 0.78rem
+  letter-spacing: 0.04em
+  color: #ffffff
+  background-color: rgba(43, 43, 43, 0.75)
 
 // ---- Video theatre (sits outside .news so it can cover the whole viewport) ----
 .news-lightbox

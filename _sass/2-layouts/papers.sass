@@ -301,3 +301,12 @@
 
 .paper-action--muted
   border-style: dashed
+
+// Papers with a video: the thumbnail is a play button (styled in news.sass),
+// so the wrapper drops its own frame.
+.paper-thumb.paper-thumb--video,
+.paper-figure.paper-figure--video
+  border: 0 !important
+  overflow: visible !important
+  background-color: transparent !important
+  box-shadow: none !important

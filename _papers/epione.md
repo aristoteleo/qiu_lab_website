@@ -11,6 +11,10 @@ year: 2026
 pub_date: "2026-12-21"
 rank: 0.2
 image_url: /assets/images/papers/epione.png
+pdf_url: /assets/PDFs/epione.pdf
+video_url: /assets/videos/epione_intro.mp4
+video_title: "Epione and ACESO: a three-minute introduction"
+video_length: "2:55"
 paper_alt: Epione and ACESO Paper Image
 ---
 

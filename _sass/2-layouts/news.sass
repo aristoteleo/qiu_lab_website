@@ -35,6 +35,7 @@
   // the year blocks here should not inherit that.
   .news-year
     background-color: transparent
+    scroll-margin-top: 1.5rem
     margin-bottom: 3rem
 
   .news-year-title
@@ -47,21 +48,38 @@
     background-color: $red
     letter-spacing: 0.08em
 
-  // Pointer to the photo album that lives under the same News menu
-  .news-fun-link
-    margin: 0 0 2rem
-    text-align: center
-    font-size: 1rem
-    color: $brown
+  // Year jump links at the top of the archive
+  .news-years
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0.5rem
+    margin-bottom: 2rem
+
+    .news-years-label
+      margin-right: 0.25rem
+      font-family: 'Josefin Sans', sans-serif
+      font-size: 0.8rem
+      letter-spacing: 0.1em
+      text-transform: uppercase
+      color: $brown
 
     a
+      padding: 0.2rem 0.9rem
+      border-radius: 999px
+      font-family: 'Josefin Sans', sans-serif
+      font-size: 0.95rem
+      letter-spacing: 0.06em
       color: $red
-      text-decoration: underline
-      text-decoration-color: rgba(172, 62, 59, 0.4)
-      text-underline-offset: 0.2em
+      text-decoration: none
+      border: 1px solid rgba(172, 62, 59, 0.35)
+      background-color: rgba(255, 255, 255, 0.7)
+      transition: all 0.2s ease-in-out
 
-      &:hover
-        text-decoration-color: $red
+      &:hover, &:focus-visible
+        color: #ffffff
+        background-color: $red
+        border-color: $red
 
   .news-list
     list-style: none
@@ -118,16 +136,26 @@
       &:last-child
         margin-bottom: 0
 
-  // ---- Feature entries: headline, text and a video thumbnail side by side ----
+  // ---- Feature entries: headline, short summary and a video thumbnail ----
   .news-item--feature
     padding-top: 1.6rem
     padding-bottom: 1.6rem
     border-left: 4px solid $red
 
   .news-headline
+    // date and tag share one line, so no empty date column beside the card
+    .news-meta
+      display: flex
+      flex-wrap: wrap
+      align-items: center
+      gap: 0.4rem 0.85rem
+      margin-bottom: 0.6rem
+
+    .news-date
+      flex: 0 0 auto
+      padding-top: 0
+
     .news-kicker
-      display: inline-block
-      margin-bottom: 0.45rem
       padding: 0.15rem 0.7rem
       border-radius: 999px
       font-family: 'Josefin Sans', sans-serif
@@ -137,36 +165,81 @@
       color: $red
       background-color: rgba(172, 62, 59, 0.1)
 
+    // a news headline, in sentence case, rather than the paper's formal title
     h3
+      margin: 0 0 0.5rem
+      font-family: 'Lato', sans-serif
+      font-size: 1.6rem
+      font-weight: 700
+      line-height: 1.25
+      letter-spacing: 0
+      text-transform: none
+      color: #2b2b2b
+
+    .news-paper-title
       margin: 0
-      font-size: 1.3rem
-      line-height: 1.35
+      font-size: 0.92rem
+      font-style: italic
+      line-height: 1.5
 
       a
-        color: inherit
-        text-decoration: none
+        color: $brown
+        text-decoration: underline
+        text-decoration-color: rgba(142, 123, 107, 0.45)
+        text-underline-offset: 0.18em
 
         &:hover
           color: $red
-          text-decoration: underline
-          text-underline-offset: 0.18em
+          text-decoration-color: $red
+
+  .news-actions
+    display: flex
+    flex-wrap: wrap
+    gap: 0.6rem
+    margin: 1rem 0 0.9rem
+
+  .news-action
+    display: inline-flex
+    align-items: center
+    gap: 0.45rem
+    padding: 0.4rem 1rem
+    border-radius: 999px
+    font-size: 0.92rem
+    color: $red
+    text-decoration: none
+    border: 1px solid rgba(172, 62, 59, 0.45)
+    background-color: #ffffff
+    transition: all 0.2s ease-in-out
+
+    &:hover, &:focus-visible
+      color: #ffffff
+      background-color: $red
+      border-color: $red
+
+    &.news-action--primary
+      color: #ffffff
+      background-color: $red
+      border-color: $red
+
+      &:hover, &:focus-visible
+        background-color: darken($red, 8%)
+        border-color: darken($red, 8%)
 
   .news-credits
-    padding-top: 0.75rem
-    border-top: 1px dashed rgba(142, 123, 107, 0.35)
-    font-size: 0.95rem !important
+    font-size: 0.92rem !important
+    color: $brown
 
   // Headline and text share the left column; the thumbnail holds the right one.
   .news-body--media
     display: grid
-    grid-template-columns: minmax(0, 1fr) 23rem
+    grid-template-columns: minmax(0, 1fr) 25rem
     grid-template-areas: "headline video" "text video"
     grid-template-rows: auto 1fr
     gap: 0.9rem 2.25rem
     align-items: start
 
     &.news-body--portrait
-      grid-template-columns: minmax(0, 1fr) 16rem
+      grid-template-columns: minmax(0, 1fr) 14.5rem
 
     .news-headline
       grid-area: headline
@@ -192,11 +265,7 @@
       margin-top: 0.65rem
       font-size: 0.85rem
       color: $brown
-      text-align: center
-
-      i
-        margin-right: 0.3rem
-        color: $red
+      line-height: 1.45
 
   // The whole thumbnail is the play button.
   .news-video-frame
@@ -336,3 +405,35 @@
     opacity: 0
   to
     opacity: 1
+
+// ---- Small secondary link beside a page title (header.html, set via front matter) ----
+.page-title-col
+  position: relative
+
+.page-title-link
+  display: inline-block
+  margin-top: 0.35rem
+  padding: 0.3rem 0.95rem
+  border-radius: 999px
+  font-size: 0.85rem
+  letter-spacing: 0.03em
+  color: #ffffff
+  text-decoration: none
+  border: 1px solid rgba(255, 255, 255, 0.55)
+  transition: all 0.2s ease-in-out
+
+  i
+    margin-left: 0.3rem
+    font-size: 0.75rem
+
+  &:hover, &:focus-visible
+    color: $red
+    background-color: #ffffff
+    border-color: #ffffff
+
+  @media (min-width: 992px)
+    position: absolute
+    top: 50%
+    right: 0.75rem
+    margin-top: 0
+    transform: translateY(-50%)

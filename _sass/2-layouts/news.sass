@@ -117,3 +117,222 @@
 
       &:last-child
         margin-bottom: 0
+
+  // ---- Feature entries: headline, text and a video thumbnail side by side ----
+  .news-item--feature
+    padding-top: 1.6rem
+    padding-bottom: 1.6rem
+    border-left: 4px solid $red
+
+  .news-headline
+    .news-kicker
+      display: inline-block
+      margin-bottom: 0.45rem
+      padding: 0.15rem 0.7rem
+      border-radius: 999px
+      font-family: 'Josefin Sans', sans-serif
+      font-size: 0.72rem
+      letter-spacing: 0.1em
+      text-transform: uppercase
+      color: $red
+      background-color: rgba(172, 62, 59, 0.1)
+
+    h3
+      margin: 0
+      font-size: 1.3rem
+      line-height: 1.35
+
+      a
+        color: inherit
+        text-decoration: none
+
+        &:hover
+          color: $red
+          text-decoration: underline
+          text-underline-offset: 0.18em
+
+  .news-credits
+    padding-top: 0.75rem
+    border-top: 1px dashed rgba(142, 123, 107, 0.35)
+    font-size: 0.95rem !important
+
+  // Headline and text share the left column; the thumbnail holds the right one.
+  .news-body--media
+    display: grid
+    grid-template-columns: minmax(0, 1fr) 23rem
+    grid-template-areas: "headline video" "text video"
+    grid-template-rows: auto 1fr
+    gap: 0.9rem 2.25rem
+    align-items: start
+
+    &.news-body--portrait
+      grid-template-columns: minmax(0, 1fr) 16rem
+
+    .news-headline
+      grid-area: headline
+
+    .news-text
+      grid-area: text
+
+    .news-video
+      grid-area: video
+
+    @media (max-width: 991.98px)
+      grid-template-columns: minmax(0, 1fr) !important
+      grid-template-areas: "headline" "video" "text"
+      grid-template-rows: auto
+
+      &.news-body--portrait .news-video
+        max-width: 19rem
+
+  .news-video
+    margin: 0.2rem 0 0
+
+    figcaption
+      margin-top: 0.65rem
+      font-size: 0.85rem
+      color: $brown
+      text-align: center
+
+      i
+        margin-right: 0.3rem
+        color: $red
+
+  // The whole thumbnail is the play button.
+  .news-video-frame
+    position: relative
+    display: block
+    width: 100%
+    padding: 0
+    overflow: hidden
+    cursor: pointer
+    border-radius: 14px
+    background-color: #f4f1ee
+    border: 1px solid rgba(142, 123, 107, 0.28)
+    box-shadow: 0 10px 26px rgba(43, 43, 43, 0.13)
+    transition: all 0.3s ease-in-out
+
+    img
+      display: block
+      width: 100%
+      height: 100%
+      object-fit: cover
+      transition: transform 0.5s ease-in-out
+
+    // soft shade so the badge and duration read on a pale poster
+    &::after
+      content: ''
+      position: absolute
+      inset: 0
+      background: linear-gradient(180deg, rgba(43, 43, 43, 0) 55%, rgba(43, 43, 43, 0.3) 100%)
+      pointer-events: none
+
+    &:hover, &:focus-visible
+      border-color: rgba(172, 62, 59, 0.55)
+      box-shadow: 0 16px 34px rgba(43, 43, 43, 0.2)
+
+      img
+        transform: scale(1.04)
+
+      .news-video-play-icon
+        transform: translate(-50%, -50%) scale(1.1)
+        background-color: $red
+        color: #ffffff
+
+    &:focus-visible
+      outline: 3px solid $red
+      outline-offset: 3px
+
+  .news-video-play-icon
+    position: absolute
+    z-index: 1
+    top: 50%
+    left: 50%
+    transform: translate(-50%, -50%)
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 4rem
+    height: 4rem
+    border-radius: 50%
+    background-color: rgba(255, 255, 255, 0.95)
+    color: $red
+    font-size: 1.25rem
+    padding-left: 0.2rem
+    box-shadow: 0 8px 22px rgba(43, 43, 43, 0.3)
+    transition: all 0.25s ease-in-out
+
+  .news-video-length
+    position: absolute
+    z-index: 1
+    right: 0.7rem
+    bottom: 0.7rem
+    padding: 0.15rem 0.55rem
+    border-radius: 999px
+    font-size: 0.78rem
+    letter-spacing: 0.04em
+    color: #ffffff
+    background-color: rgba(43, 43, 43, 0.75)
+
+// ---- Video theatre (sits outside .news so it can cover the whole viewport) ----
+.news-lightbox
+  position: fixed
+  inset: 0
+  z-index: 3000
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 1rem
+  background-color: rgba(24, 20, 20, 0.86)
+  backdrop-filter: blur(6px)
+  animation: news-lightbox-in 0.25s ease-out
+
+  &[hidden]
+    display: none
+
+  .news-lightbox-inner
+    width: min(1100px, 94vw, calc((100vh - 7rem) * 16 / 9))
+
+  &.news-lightbox--portrait .news-lightbox-inner
+    width: min(94vw, calc((100vh - 7rem) * 4 / 5))
+
+  .news-lightbox-bar
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 1rem
+    margin-bottom: 0.6rem
+
+  .news-lightbox-title
+    font-family: 'Josefin Sans', sans-serif
+    font-size: 1rem
+    letter-spacing: 0.04em
+    color: #ffffff
+
+  .news-lightbox-close
+    flex: 0 0 auto
+    width: 2.5rem
+    height: 2.5rem
+    border: 0
+    border-radius: 50%
+    cursor: pointer
+    font-size: 1.1rem
+    color: #ffffff
+    background-color: rgba(255, 255, 255, 0.16)
+    transition: background-color 0.2s ease-in-out
+
+    &:hover, &:focus-visible
+      background-color: $red
+
+  video
+    display: block
+    width: 100%
+    border-radius: 12px
+    background-color: #f4f1ee
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5)
+
+@keyframes news-lightbox-in
+  from
+    opacity: 0
+  to
+    opacity: 1

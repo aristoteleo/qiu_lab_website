@@ -7,6 +7,7 @@ author_list: "Jiayuan Ding, Jianhui Lin, Ziyang Miao, Nils Mechtel, Shiyu Jiang,
 journal: "arXiv (under journal submission)"
 paper_url: https://arxiv.org/abs/2607.19400
 year: 2026
+pub_date: "2026-07-06"
 rank: 3
 image_url: /assets/images/papers/tabula_chiron.png
 paper_alt: Tabula and Chiron Paper Image

@@ -9,6 +9,7 @@ journal: Nature Protocols
 doi: 10.1038/s41596-026-01458-3
 paper_url: https://doi.org/10.1038/s41596-026-01458-3
 year: 2026
+pub_date: "2026-11-16"
 pdf_url: /assets/PDFs/dynamo_protocol.pdf
 image_url: /assets/images/papers/dynamo_protocol.png
 paper_alt: Dynamo protocol paper image

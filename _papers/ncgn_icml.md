@@ -7,6 +7,7 @@ paper_subtitle: -published at ICML 2025
 author_list: "Peter Pao-Huang, Mitchell Black, Xiaojie Qiu+."
 journal: "Proceedings of the 42nd International Conference on Machine Learning (PMLR 267)"
 year: 2025
+pub_date: "2025-07-13"
 rank: 0.7
 pdf_url: /assets/PDFs/ncgn_icml.pdf
 image_url: /assets/images/papers/ncgn_icml.png

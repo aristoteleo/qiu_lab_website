@@ -8,6 +8,7 @@ author_list: Lauren M Saunders, Abhishek K Mishra, Andrew J Aman, Victor M Lewis
 journal: eLife
 doi: 10.7554/eLife.45181
 year: 2019
+pub_date: "2019-05-01"
 pdf_url: /assets/PDFs/Saunders_elife_2019.pdf
 image_url: /assets/images/papers/Saunders_elife_2019.png
 paper_alt: Saunders_elife_2019 Paper Image

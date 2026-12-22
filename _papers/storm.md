@@ -7,6 +7,7 @@ author_list: Qiangwei Peng, Xiaojie Qiu+, Tiejun Li+
 journal: PLOS computational biology
 doi: doi.org/10.1371/journal.pcbi.1012606
 year: 2024
+pub_date: "2024-11-08"
 pdf_url: /assets/PDFs/qiangwei_storm_2024.pdf
 image_url: /assets/images/papers/storm.png
 paper_alt: storm Paper Image

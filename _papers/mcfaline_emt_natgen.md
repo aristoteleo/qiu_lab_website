@@ -7,6 +7,7 @@ author_list: José L McFaline-Figueroa, Andrew J Hill, Xiaojie Qiu, Dana Jackson
 journal: Nature Genetics
 doi: /10.1038/s41588-019-0489-5
 year: 2019
+pub_date: "2019-09-01"
 pdf_url: /assets/PDFs/mcfaline_emt_natgen.pdf
 image_url: /assets/images/papers/mcfaline_emt_natgen.png
 paper_alt: mcfaline_emt_natgen Paper Image

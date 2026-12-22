@@ -10,6 +10,7 @@ author_list: Xiaojie Qiu*+, Yan Zhang*, Jorge D Martin-Rufino, Chen Weng, Shayan
 journal: Cell
 doi: 10.1016/j.cell.2021.12.045
 year: 2022
+pub_date: "2022-02-01"
 pdf_url: /assets/PDFs/qiu_dynamo.pdf
 image_url: /assets/images/papers/dynamo.png
 paper_alt: Dynamo Paper Image

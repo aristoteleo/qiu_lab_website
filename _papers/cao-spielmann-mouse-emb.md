@@ -8,6 +8,7 @@ author_list: Junyue Cao*, Malte Spielmann*, Xiaojie Qiu, Xingfan Huang, Daniel M
 journal: Nature
 doi: 10.1038/s41586-019-0969-x
 year: 2019
+pub_date: "2019-02-20"
 pdf_url: /assets/PDFs/cao-spielmann-mouse-emb.pdf
 image_url: /assets/images/papers/cao-spielmann-mouse-emb.png
 paper_alt: cao-spielmann-mouse-emb Paper Image

@@ -7,6 +7,7 @@ author_list: "Peter Pao-Huang, Xiaojie Qiu, Stefano Ermon."
 journal: "arXiv"
 paper_url: https://arxiv.org/abs/2605.07319
 year: 2026
+pub_date: "2026-05-08"
 rank: 5
 image_url: /assets/images/papers/flux_matching.png
 paper_alt: Flux Matching Paper Image

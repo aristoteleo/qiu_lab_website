@@ -11,6 +11,7 @@ author_list: Xiaoyu Wei*, Sulei Fu*, Hanbo Li*, Yang Liu*, Shuai Wang*, Weimin F
 journal: Science
 doi: 10.1126/science.abp9444
 year: 2022
+pub_date: "2022-09-01"
 pdf_url: /assets/PDFs/xiaoyu_science_2022.pdf
 image_url: /assets/images/papers/xiaoyu_science_2022.png
 paper_alt: xiaoyu_science_2022 Paper Image

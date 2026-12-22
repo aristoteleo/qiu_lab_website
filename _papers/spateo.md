@@ -8,6 +8,7 @@ author_list: Xiaojie Qiu*+, Daniel Y Zhu*, Yifan Lu*, Jiajun Yao*, Zehua Jing*, 
 journal: Cell
 doi: doi.org/10.1016/j.cell.2024.10.011
 year: 2024
+pub_date: "2024-11-11"
 pdf_url: /assets/PDFs/Spateo.pdf
 image_url: /assets/images/papers/Spateo_2024_cell.png
 paper_alt: Spateo Paper Image

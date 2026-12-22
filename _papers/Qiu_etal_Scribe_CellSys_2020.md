@@ -8,6 +8,7 @@ author_list: Xiaojie Qiu*, Arman Rahimzamani*, Li Wang, Bingcheng Ren, Qi Mao, T
 journal: Cell Systems
 doi: 10.1016/j.cels.2020.02.003
 year: 2020
+pub_date: "2020-03-25"
 pdf_url: /assets/PDFs/Qiu_etal_Scribe_CellSys_2020.pdf
 image_url: /assets/images/papers/Qiu_etal_Scribe_CellSys_2020.png
 paper_alt: Census Paper Image

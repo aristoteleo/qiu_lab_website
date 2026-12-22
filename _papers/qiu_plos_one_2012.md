@@ -7,6 +7,7 @@ author_list: Xiaojie Qiu*, Shanshan Ding*, Tieliu Shi+.
 journal: PLOS one
 doi: 10.1371/journal.pone.0049271
 year: 2012
+pub_date: "2012-11-01"
 pdf_url: /assets/PDFs/qiu_plos_one_2012.pdf
 image_url: /assets/images/papers/qiu_plos_one_2012.png
 paper_alt: qiu_plos_one_2012 Paper Image

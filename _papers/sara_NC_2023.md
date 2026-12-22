@@ -9,6 +9,7 @@ author_list: Sara Sunshine, Andreas S Puschnik, Joseph M Replogle, Matthew T Lau
 journal: Nature Communication
 doi: 10.1038/s41467-023-41788-4
 year: 2023
+pub_date: "2023-10-01"
 pdf_url: /assets/PDFs/sara_NC_2023.pdf
 image_url: /assets/images/papers/sara_NC_2023.png
 paper_alt: sara_NC_2023 Paper Image

@@ -7,6 +7,7 @@ author_list: Xiaojie Qiu, Qi Mao, Ying Tang, Li Wang, Raghav Chawla, Hannah A Pl
 journal: Nature Methods
 doi: 10.1038/nmeth.4402
 year: 2017
+pub_date: "2017-08-21"
 pdf_url: /assets/PDFs/qiu-monocle2.pdf
 image_url: /assets/images/papers/monocle2.png
 paper_alt: Monocle 2 Paper Image

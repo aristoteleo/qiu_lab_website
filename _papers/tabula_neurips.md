@@ -8,6 +8,7 @@ author_list: "Jiayuan Ding, Jianhui Lin, Shiyu Jiang, Yixin Wang, Ziyang Miao, Z
 journal: "Advances in Neural Information Processing Systems (NeurIPS 2025)"
 paper_url: https://openreview.net/forum?id=isC4tDSrTZ
 year: 2025
+pub_date: "2025-12-01"
 pdf_url: /assets/PDFs/tabula_neurips.pdf
 image_url: /assets/images/papers/tabula_neurips.png
 paper_alt: Tabula NeurIPS Paper Image

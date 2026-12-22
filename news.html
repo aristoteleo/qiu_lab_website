@@ -16,6 +16,97 @@ title: "Lab news"
     <h2 class="news-year-title">2026</h2>
     <ul class="news-list">
 
+      <li class="news-item news-item--feature">
+        <span class="news-date">Dec 21, 2026</span>
+        <div class="news-body news-body--media">
+          <header class="news-headline">
+            <span class="news-kicker">New preprint &middot; bioRxiv</span>
+            <h3>
+              <a href="https://www.biorxiv.org/content/10.64898/2026.12.21.775554v1">Decoding
+              context-dependent regulatory landscapes across cells, tissues and species</a>
+            </h3>
+          </header>
+          <figure class="news-video">
+            <button class="news-video-frame" type="button" style="aspect-ratio: 16 / 9"
+                    data-video="{{ site.baseurl }}/assets/videos/epione_intro.mp4"
+                    data-title="Epione and ACESO: a three-minute introduction"
+                    aria-label="Play the Epione and ACESO video (2 minutes 55 seconds)">
+              <img src="{{ site.baseurl }}/assets/videos/epione_intro_poster.jpg" alt="" loading="lazy">
+              <span class="news-video-play-icon"><i class="fas fa-play"></i></span>
+              <span class="news-video-length">2:55</span>
+            </button>
+            <figcaption><i class="fas fa-film"></i> Watch the three-minute introduction</figcaption>
+          </figure>
+          <div class="news-text">
+            <p>
+              A step toward predictive Virtual Embryo models that start from DNA. We introduce
+              <a href="https://github.com/aristoteleo/epione">Epione</a>, which unifies and
+              extends 24 chromatin tools and adds eight methods for sparse single-cell data, and
+              <b>ACESO</b>, a sequence model that learns cell states from chromatin and infers
+              them from RNA. Trained on 2,038,905 nuclei from 19 fetal and adult organs, ACESO
+              predicts variant effects from RNA profiles: across 228,635 imaged cells of a human
+              fetal heart, predicted eQTL responses recapitulated cardiac anatomy and localized
+              trait-associated variants to distinct compartments.
+            </p>
+            <p>
+              One striking finding for anyone planning a knock-in experiment: only about 25% of
+              human cardiac ClinVar variants with predicted regulatory effects retain at least
+              half of their predicted effect in mice. Retention tracks local sequence identity
+              rather than phylogenetic proximity, so pigs and dogs outperform mice and rats.
+            </p>
+            <p class="news-credits">
+              Led by <b>Zehua Zeng</b> and co-first author <b>Xiaoke Song</b>, with
+              <b>Mengchen Wang</b>, our collaborator Sheng Mao and Xiaojie.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="news-item news-item--feature">
+        <span class="news-date">Dec 14, 2026</span>
+        <div class="news-body news-body--media news-body--portrait">
+          <header class="news-headline">
+            <span class="news-kicker">New preprint &middot; bioRxiv</span>
+            <h3>
+              <a href="https://www.biorxiv.org/content/10.64898/2026.12.10.773117v1">4D
+              Spatiotemporal Multiomic Analyses Reveal Morphogenetic Mechanisms Forming the
+              Early Mammalian Heart</a>
+            </h3>
+          </header>
+          <figure class="news-video">
+            <button class="news-video-frame" type="button" style="aspect-ratio: 4 / 5"
+                    data-video="{{ site.baseurl }}/assets/videos/4d_cardiospace.mp4"
+                    data-title="4D-CARDIOSPACE in one minute" data-portrait="true"
+                    aria-label="Play the 4D-CARDIOSPACE video (55 seconds)">
+              <img src="{{ site.baseurl }}/assets/videos/4d_cardiospace_poster.jpg" alt="" loading="lazy">
+              <span class="news-video-play-icon"><i class="fas fa-play"></i></span>
+              <span class="news-video-length">0:55</span>
+            </button>
+            <figcaption><i class="fas fa-film"></i> Watch the one-minute tour</figcaption>
+          </figure>
+          <div class="news-text">
+            <p>
+              How does a heart build itself? Meet <b>4D-CARDIOSPACE</b>, a 3D cell atlas of
+              the developing mouse heart: roughly one million spatially resolved cells across
+              11 stages, from gastrulation to the four-chambered heart, integrating single-cell
+              transcriptomics and chromatin accessibility with 3D MERFISH.
+            </p>
+            <p>
+              Morphometric vector field analyses reveal that progenitors in the lateral
+              cardiogenic mesoderm move faster and diverge more than those in medial regions
+              during early heart tube formation, and 3D MERFISH of mutant embryos uncovers
+              distinct defects in cardiac cell organization. It is also the dataset behind the
+              <a href="https://virtualembryo.ai/challenge">Virtual Embryo Challenge</a> at
+              NeurIPS 2026.
+            </p>
+            <p class="news-credits">
+              Led by Qingquan Zhang from Neil Chi's lab at UCSD, with <b>Yifan Lu</b> and
+              <b>Mengchen Wang</b> from our lab, and many others.
+            </p>
+          </div>
+        </div>
+      </li>
+
       <li class="news-item">
         <span class="news-date">Nov 16, 2026</span>
         <div class="news-body">
@@ -509,3 +600,58 @@ title: "Lab news"
 
 </div>
 </div>
+
+<!-- Video theatre: thumbnails in the news list open the clip large; the file
+     only downloads once someone presses play. -->
+<div class="news-lightbox" id="news-lightbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="news-lightbox-inner">
+    <div class="news-lightbox-bar">
+      <span class="news-lightbox-title"></span>
+      <button class="news-lightbox-close" type="button" aria-label="Close video">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <video controls playsinline></video>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('news-lightbox');
+    if (!box) { return; }
+    var video = box.querySelector('video');
+    var title = box.querySelector('.news-lightbox-title');
+    var closeButton = box.querySelector('.news-lightbox-close');
+    var opener = null;
+
+    function open(button) {
+      opener = button;
+      title.textContent = button.dataset.title || '';
+      box.classList.toggle('news-lightbox--portrait', button.dataset.portrait === 'true');
+      video.src = button.dataset.video;
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+      var started = video.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    }
+
+    function close() {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      box.hidden = true;
+      document.body.style.overflow = '';
+      if (opener) { opener.focus(); }
+    }
+
+    document.querySelectorAll('.news-video-frame').forEach(function (button) {
+      button.addEventListener('click', function () { open(button); });
+    });
+    closeButton.addEventListener('click', close);
+    box.addEventListener('click', function (event) { if (event.target === box) { close(); } });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !box.hidden) { close(); }
+    });
+  })();
+</script>

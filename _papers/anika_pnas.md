@@ -9,6 +9,7 @@ author_list: Anika Gupta*, Jorge D Martin-Rufino*, Thouis R Jones, Vidya Subrama
 journal: PNAS
 doi: 10.1073/pnas.2207392119
 year: 2022
+pub_date: "2022-08-01"
 pdf_url: /assets/PDFs/anika_pnas.pdf
 image_url: /assets/images/papers/anika_pnas.png
 paper_alt: anika_pnas Paper Image

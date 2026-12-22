@@ -7,6 +7,7 @@ author_list: "Colin Kern, Qingquan Zhang, Yifan Lu, Jacqueline Eschbach, Zehua Z
 journal: "bioRxiv"
 paper_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12637541/
 year: 2025
+pub_date: "2025-11-02"
 rank: 7
 image_url: /assets/images/papers/merfish_plus.png
 paper_alt: MERFISH+ Paper Image

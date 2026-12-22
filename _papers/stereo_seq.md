@@ -15,6 +15,7 @@ author_list: Ao Chen*, Sha Liao*, Mengnan Cheng*, Kailong Ma*, Liang Wu*, Yiwei 
 journal: Cell
 doi: 10.1016/j.cell.2022.04.003
 year: 2022
+pub_date: "2022-05-04"
 pdf_url: /assets/PDFs/stereo_seq.pdf
 image_url: /assets/images/papers/stereo_seq.jpeg
 image_alt: Stereo-seq Paper Image

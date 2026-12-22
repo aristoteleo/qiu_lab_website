@@ -9,6 +9,7 @@ author_list: Darren A Cusanovich*, James P Reddington*, David A Garfield*, Riza 
 journal: Nature
 doi: 10.1038/nature25981
 year: 2018
+pub_date: "2018-03-14"
 pdf_url: /assets/PDFs/cusanovich_fly_embryogenesis.pdf
 image_url: /assets/images/papers/cusanovich_fly_embryogenesis.png
 paper_alt: cusanovich_fly_embryogenesis Paper Image

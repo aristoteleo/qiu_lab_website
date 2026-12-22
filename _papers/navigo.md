@@ -8,6 +8,7 @@ journal: "bioRxiv"
 doi: 10.64898/2026.06.18.733286
 paper_url: https://www.biorxiv.org/content/10.64898/2026.06.18.733286
 year: 2026
+pub_date: "2026-06-18"
 rank: 4
 image_url: /assets/images/papers/navigo.png
 paper_alt: Navigo Paper Image

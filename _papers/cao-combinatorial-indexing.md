@@ -8,6 +8,7 @@ author_list: Junyue Cao*, Jonathan S Packer*, Vijay Ramani, Darren A Cusanovich,
 journal: Science
 doi: 10.1126/science.aam8940
 year: 2017
+pub_date: "2017-08-18"
 pdf_url: /assets/PDFs/cao-combinatorial-indexing.pdf
 image_url: /assets/images/papers/cao-combinatorial-indexing.png
 paper_alt: cao-combinatorial-indexing Paper Image

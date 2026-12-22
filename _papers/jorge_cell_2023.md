@@ -10,6 +10,7 @@ author_list: Jorge D Martin-Rufino, Nicole Castano, Michael Pang, Emanuelle I Gr
 journal: Cell
 doi: 10.1016/j.cell.2023.03.035
 year: 2023
+pub_date: "2023-04-27"
 pdf_url: /assets/PDFs/jorge_cell_2023.pdf
 image_url: /assets/images/papers/jorge_cell_2023.png
 paper_alt: jorge_cell_2023 Paper Image

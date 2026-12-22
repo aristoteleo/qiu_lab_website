@@ -8,6 +8,7 @@ journal: "bioRxiv"
 doi: 10.1101/2026.02.26.707870
 paper_url: https://pantheonos.stanford.edu
 year: 2026
+pub_date: "2026-02-26"
 rank: 6
 image_url: /assets/images/papers/pantheonos.png
 paper_alt: PantheonOS Paper Image

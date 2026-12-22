@@ -8,6 +8,7 @@ author_list: Naresh K Hanchate, Kunio Kondoh, Zhonghua Lu, Donghui Kuang, Xiaola
 journal: Science
 doi: 10.1126/science.aad2456
 year: 2015
+pub_date: "2015-12-01"
 pdf_url: /assets/PDFs/linda_buck_science.pdf
 image_url: /assets/images/papers/linda_buck_science.png
 paper_alt: linda_buck_science Paper Image

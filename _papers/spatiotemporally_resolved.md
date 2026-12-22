@@ -9,6 +9,7 @@ author_list: Jingyi Ren*, Haowen Zhou*, Hu Zeng*, Connie Kangni Wang, Jiahao Hua
 journal: Nature Methods
 doi: 10.1038/s41592-023-01829-8
 year: 2023
+pub_date: "2023-04-01"
 pdf_url: /assets/PDFs/jingyi_tempomap.pdf
 image_url: /assets/images/papers/jingyi_tempomap.png
 paper_alt: jingyi_tempomap Paper Image

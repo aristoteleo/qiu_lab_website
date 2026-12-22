@@ -8,6 +8,7 @@ author_list: "Jiayuan Ding, Yifan Lu, Qingquan Zhang, Zehua Zeng, Weize Xu, Nic 
 journal: "NeurIPS 2026 Competition Track"
 paper_url: https://virtualembryo.ai/challenge
 year: 2026
+pub_date: "2026-07-28"
 rank: 0.4
 pdf_url: /assets/PDFs/virtual_embryo_challenge.pdf
 image_url: /assets/images/papers/virtual_embryo_challenge.png

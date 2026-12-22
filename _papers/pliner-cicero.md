@@ -9,6 +9,7 @@ author_list: Hannah A Pliner, Jonathan S Packer, José L McFaline-Figueroa, Darr
 journal: Molecular Cell
 doi: 10.1016/j.molcel.2018.06.044
 year: 2018
+pub_date: "2018-08-01"
 pdf_url: /assets/PDFs/pliner-cicero.pdf
 image_url: /assets/images/papers/pliner-cicero.png
 paper_alt: pliner-cicero Paper Image

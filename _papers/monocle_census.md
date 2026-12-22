@@ -7,6 +7,7 @@ author_list: Xiaojie Qiu, Andrew Hill, Jonathan Packer, Dejun Lin, Yi-An Ma, Col
 journal: Nature Methods
 doi: 10.1038/nmeth.4150
 year: 2017
+pub_date: "2017-01-23"
 pdf_url: /assets/PDFs/qiu-census.pdf
 image_url: /assets/images/papers/monocle_census.png
 paper_alt: Census Paper Image

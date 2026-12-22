@@ -9,6 +9,7 @@ author_list: Davide Cacchiarelli, Xiaojie Qiu, Sanjay Srivatsan, Anna Manfredi, 
 journal: Cell Systems
 doi: 10.1016/j.cels.2018.07.006
 year: 2018
+pub_date: "2018-09-01"
 pdf_url: /assets/PDFs/cacchiarelli-hsmm.pdf
 image_url: /assets/images/papers/cacchiarelli-hsmm.png
 paper_alt: cacchiarelli-hsmm Paper Image
